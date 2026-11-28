@@ -1,0 +1,19 @@
+{
+  "project": {
+    "name": "OMNI MASTER ENGINEERING",
+    "description": "Open-source modular engineering starter toolkit",
+    "version": "0.1.0"
+  },
+  "operation": {
+    "mode": "hybrid",
+    "autonomy": "controlled"
+  },
+  "security": {
+    "level": "maximum",
+    "human_approval_required": true
+  },
+  "quality": {
+    "testing": "strict",
+    "zero_cost_core": true
+  }
+}
