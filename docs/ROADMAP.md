@@ -1,24 +1,21 @@
 # Roadmap
 
-Priorities are proposals and may change based on community feedback.
+## 0.1.0 — Foundation
+- Minimal CLI and configuration validation
+- Unit tests and CI workflow
+- Security and contribution documentation
 
-## 0.2 — Extensibility
-- Define stable plugin interfaces.
-- Add capability discovery without executing plugins automatically.
-- Add structured diagnostic output.
+## 0.2.0 — Engineering Core
+- [x] Plugin metadata registry and capability lookup
+- [x] Policy decision gate
+- [x] JSONL audit event writer
+- [x] Declarative workflow validation
+- [x] Task dependency ordering and cycle detection
 
-## 0.3 — Workflow foundations
-- Add declarative local workflow manifests.
-- Add dry-run mode and approval checkpoints.
-- Add audit-friendly execution summaries.
+## 0.3.0 — Planned
+- Optional plugin packaging and trust model
+- Workflow execution with dry-run and approval checkpoints
+- Structured CLI inspection commands
+- Cross-platform integration tests
 
-## 0.4 — Optional AI integrations
-- Provide provider-neutral adapter contracts.
-- Add examples for local models first.
-- Keep credentials out of source control.
-
-## Later
-- MCP adapter examples.
-- Multi-agent orchestration prototype.
-- Windows/Linux integration testing.
-- Additional language SDKs if there is demonstrated demand.
+Roadmap items are proposals until implemented and tested.

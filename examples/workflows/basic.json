@@ -1,0 +1,25 @@
+{
+  "name": "basic-engineering-check",
+  "description": "Declarative example; validation only, no commands are executed.",
+  "tasks": [
+    {
+      "name": "inspect",
+      "description": "Inspect repository metadata",
+      "depends_on": []
+    },
+    {
+      "name": "validate-config",
+      "description": "Validate project configuration",
+      "depends_on": [
+        "inspect"
+      ]
+    },
+    {
+      "name": "run-tests",
+      "description": "Run tests after validation",
+      "depends_on": [
+        "validate-config"
+      ]
+    }
+  ]
+}

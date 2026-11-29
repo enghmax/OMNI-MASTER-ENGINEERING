@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omni-master-engineering"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local-first, security-conscious engineering starter toolkit."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "OMNI MASTER ENGINEERING contributors" }]
 dependencies = []
 
