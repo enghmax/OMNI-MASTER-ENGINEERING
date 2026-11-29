@@ -100,6 +100,12 @@ docs/                   Architecture and operating guidance
 - [ ] Optional MCP adapter examples (separate packages)
 - [ ] Multi-agent orchestration prototype with approval gates
 
+## Local OMNI Agent (Termux preview)
+
+The optional `omni-agent` command provides a loopback-only, authenticated, read-only inspection API for local Termux clients. It supports runtime status, project configuration validation, and workflow validation/planning. It does not expose shell execution, arbitrary subprocesses, Git writes, plugin loading, or workflow execution over HTTP. Consequential workflow execution remains in the interactive `omni workflow run --execute` command with per-task approval.
+
+See [docs/local-agent-termux.md](docs/local-agent-termux.md) for installation, token handling, API examples, security boundaries, and Android tests.
+
 ## Contributing
 
 Read `CONTRIBUTING.md`, open an issue before large changes, and submit focused pull requests with tests.
