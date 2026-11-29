@@ -60,6 +60,10 @@ class AuditLog:
     def __init__(self, path: Path):
         self.path = path
         secure_dir(path.parent)
+        if path.is_symlink():
+            raise RuntimeError("Audit path must not be a symlink")
+        if path.exists() and os.name != "nt":
+            os.chmod(path, 0o600)
         self.lock = threading.Lock()
 
     def append(self, event: str, outcome: str, detail: str = "") -> None:
@@ -113,11 +117,19 @@ class AgentCore:
     def _safe_path(self, relative: str) -> Path:
         if not isinstance(relative, str) or not relative or len(relative) > 512:
             raise ValueError("Invalid relative path")
-        candidate = (self.workspace / relative).resolve(strict=True)
+        raw = self.workspace / relative
+        current = self.workspace
+        for part in Path(relative).parts:
+            if part in {"", "."}:
+                continue
+            if part == "..":
+                raise PermissionError("Parent traversal is not permitted")
+            current = current / part
+            if current.is_symlink():
+                raise PermissionError("Symlinks are not permitted")
+        candidate = raw.resolve(strict=True)
         if not candidate.is_relative_to(self.workspace):
             raise PermissionError("Path escapes configured workspace")
-        if candidate.is_symlink():
-            raise PermissionError("Symlinks are not permitted")
         return candidate
 
     def dispatch(self, action: str, args: dict[str, Any]) -> dict[str, Any]:
@@ -225,8 +237,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--config-dir", default="~/.config/omni-agent")
     args = parser.parse_args()
-    if args.host not in {"127.0.0.1", "::1", "localhost"}:
-        parser.error("Security policy: only loopback binding is permitted")
+    if args.host != "127.0.0.1":
+        parser.error("Security policy: bind only to 127.0.0.1")
     if not 1024 <= args.port <= 65535:
         parser.error("Port must be between 1024 and 65535")
     config_dir = Path(args.config_dir).expanduser()
