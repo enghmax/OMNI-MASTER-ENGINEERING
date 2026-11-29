@@ -5,7 +5,7 @@
 
 ## Security contract
 
-- Binds only to `127.0.0.1` (or IPv6 loopback); non-loopback binding is rejected.
+- Binds only to IPv4 loopback `127.0.0.1`; all other bind addresses are rejected.
 - Uses a cryptographically random bearer token generated locally and stored under `~/.config/omni-agent/token` with owner-only permissions (0700 directory / 0600 file).
 - Does not transmit the token, request bodies, file contents, or command output to the audit log.
 - Exposes a fixed capability allowlist: `status.read`, `workspace.list`, `workspace.read`, `audit.read`.
