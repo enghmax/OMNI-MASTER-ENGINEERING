@@ -8,7 +8,6 @@ import sys
 from . import __version__
 from .config import load_and_validate
 from .workflow_executor import WorkflowExecutionError, plan_workflow, run_workflow
-from .workflow import load_and_validate_workflow
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -58,13 +57,8 @@ def main() -> int:
 
     try:
         if args.workflow_command == "validate":
-            errors = load_and_validate_workflow(args.file)
-            if errors:
-                print("Workflow validation failed:")
-                for error in errors:
-                    print(f"- {error}")
-                return 1
-            print(f"Workflow valid: {args.file}")
+            workflow, order = plan_workflow(args.file)
+            print(f"Workflow valid: {args.file} ({len(order)} ordered tasks)")
             return 0
         if args.workflow_command == "plan":
             workflow, order = plan_workflow(args.file)
