@@ -65,6 +65,10 @@ omni workflow run examples/workflows/basic.json
 omni workflow run examples/workflows/basic.json --execute
 ```
 
+## Local Android / Termux agent
+
+A separate, loopback-only read bridge is available in `omni_engineering.local_agent`. It uses a local bearer token, a fixed read-only capability allowlist, workspace path boundaries, and a local audit log. See [the Termux security guide](docs/local-agent-termux.md). It does not expose shell execution or accept internet connections.
+
 ## Configuration
 
 See `examples/omni.project.json` and `docs/configuration.md`.
