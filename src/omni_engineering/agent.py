@@ -154,7 +154,7 @@ class AgentService:
         if set(payload) - {"action", "path"}:
             raise AgentError("Unknown request fields are not accepted.")
         action = payload.get("action")
-        if action not in SAFE_ACTIONS:
+        if not isinstance(action, str) or action not in SAFE_ACTIONS:
             raise AgentError("Action is not in the read-only allowlist.")
 
         if action == "doctor":
