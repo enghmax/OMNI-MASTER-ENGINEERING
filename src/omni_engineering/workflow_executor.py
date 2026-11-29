@@ -182,7 +182,14 @@ def run_workflow(
             output(f"Execution stopped: approval denied for '{name}'.")
             return 2
         audit.record("workflow.task", "started", {"workflow": workflow["name"], "task": name, "action": action})
-        result = _run_action(task, root, output)
+        try:
+            result = _run_action(task, root, output)
+        except WorkflowExecutionError as exc:
+            output(f"  {name}: {exc}")
+            audit.record("workflow.task", "failed", {
+                "workflow": workflow["name"], "task": name, "action": action, "exit_code": 1
+            })
+            return 1
         audit.record("workflow.task", "success" if result == 0 else "failed", {
             "workflow": workflow["name"], "task": name, "action": action, "exit_code": result
         })
