@@ -44,6 +44,15 @@ class LocalAgentTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.core.dispatch("shell.exec", {"command": "id"})
 
+    def test_symlink_is_denied(self):
+        link = self.workspace / "linked.txt"
+        try:
+            link.symlink_to(self.workspace / "hello.txt")
+        except (OSError, NotImplementedError):
+            self.skipTest("Symlinks unavailable on this Android/filesystem configuration")
+        with self.assertRaises(PermissionError):
+            self.core.dispatch("workspace.read", {"path": "linked.txt"})
+
     def test_http_auth_and_read(self):
         server = LocalHTTPServer(("127.0.0.1", 0), Handler)
         server.core = self.core
