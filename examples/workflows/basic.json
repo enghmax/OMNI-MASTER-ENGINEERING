@@ -1,25 +1,37 @@
 {
   "name": "basic-engineering-check",
-  "description": "Declarative example; validation only, no commands are executed.",
+  "description": "Safe built-in workflow example. Execution is opt-in and asks approval for every task.",
   "tasks": [
     {
       "name": "inspect",
-      "description": "Inspect repository metadata",
+      "description": "Confirm the workflow can be loaded",
+      "action": "noop",
       "depends_on": []
     },
     {
       "name": "validate-config",
-      "description": "Validate project configuration",
-      "depends_on": [
-        "inspect"
-      ]
+      "description": "Validate the OMNI project configuration",
+      "action": "validate_config",
+      "params": {
+        "config": "examples/omni.project.json"
+      },
+      "depends_on": ["inspect"]
+    },
+    {
+      "name": "compile-source",
+      "description": "Compile Python source files without executing them",
+      "action": "compileall",
+      "params": {
+        "path": "src"
+      },
+      "depends_on": ["validate-config"]
     },
     {
       "name": "run-tests",
-      "description": "Run tests after validation",
-      "depends_on": [
-        "validate-config"
-      ]
+      "description": "Run the project's pytest suite",
+      "action": "pytest",
+      "depends_on": ["compile-source"],
+      "timeout_seconds": 600
     }
   ]
 }
